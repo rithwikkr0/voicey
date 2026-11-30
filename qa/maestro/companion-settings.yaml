@@ -1,0 +1,20 @@
+appId: com.voicey.voicey
+name: Voicey preferences, rotation and relaunch
+---
+- tapOn: '^Settings\s+Tab 3 of 3$'
+- tapOn: '(?s)^Keyboard, language & permissions.*'
+- scrollUntilVisible:
+    element: 'Keyboard appearance'
+    direction: DOWN
+- assertVisible: 'Keyboard appearance'
+- takeScreenshot: '03-keyboard-preferences'
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: 'Language & permissions'
+- takeScreenshot: '04-landscape-preferences'
+- setOrientation: PORTRAIT
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: 'Chat demo'
+    timeout: 90000
+- takeScreenshot: '05-restart'

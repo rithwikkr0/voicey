@@ -1,0 +1,41 @@
+appId: com.voicey.voicey
+name: Voicey setup, permissions and keyboard preferences
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible: 'Set up your keyboard'
+    timeout: 90000
+- takeScreenshot: '01-setup'
+- tapOn: 'Get started'
+- assertVisible: 'Language & permissions'
+- scrollUntilVisible:
+    element: 'Allow microphone'
+    direction: DOWN
+- tapOn: 'Allow microphone'
+- tapOn:
+    id: 'com.android.permissioncontroller:id/permission_deny_button'
+- extendedWaitUntil:
+    notVisible: 'Microphone is off.*'
+    timeout: 15000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 45%
+    duration: 500
+- scrollUntilVisible:
+    element: 'Allow notifications'
+    direction: DOWN
+- tapOn: 'Allow notifications'
+- tapOn: '^Allow$'
+- scrollUntilVisible:
+    element: 'Continue'
+    direction: DOWN
+- tapOn: 'Continue'
+- tapOn: 'Skip'
+- extendedWaitUntil:
+    visible: 'Chat demo'
+    timeout: 20000
+- takeScreenshot: '02-chat-demo'
+- runFlow: companion-settings.yaml

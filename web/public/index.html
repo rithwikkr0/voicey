@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d29">
+  <title>Voicey · Voice draft</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div><strong>Voicey</strong><span>Build for Bharat Round 2</span></div></header>
+  <main>
+    <div class="intro">
+      <h1>Voice draft</h1>
+      <p>Speak a message, review the words, and decide what to send or remember.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="composer-title">
+        <div class="heading"><h2 id="composer-title">Your draft</h2><span id="backend">Checking speech…</span></div>
+        <div class="voice-actions">
+          <button class="primary" id="microphone" type="button">Start microphone</button>
+          <button class="primary" id="stop" type="button" hidden>Stop and transcribe</button>
+          <button id="cancel" type="button" hidden>Cancel</button>
+          <label class="import" for="audio-file">Choose a recording</label>
+          <input id="audio-file" class="visually-hidden" type="file" accept="audio/*,.wav">
+        </div>
+        <p id="microphone-state" class="status" role="status">Microphone off.</p>
+        <label class="visually-hidden" for="draft">Editable message draft</label>
+        <textarea id="draft" placeholder="Your transcript appears here. You can also type." maxlength="2500" rows="4"></textarea>
+        <div class="buttons">
+          <button id="find" type="button" disabled>Find reminder</button>
+          <button class="primary" id="send" type="button" disabled>Send in demo</button>
+        </div>
+        <p id="feedback" class="status" role="status"></p>
+        <form id="reminder-form" hidden>
+          <h3>Confirm reminder</h3>
+          <p>Review the task and choose when you want to be reminded.</p>
+          <label for="task">Task</label>
+          <input id="task" required maxlength="160">
+          <div class="date-row">
+            <div><label for="date">Date</label><input id="date" type="date" required></div>
+            <div><label for="time">Time</label><input id="time" type="time" required></div>
+          </div>
+          <div class="buttons">
+            <button type="button" id="dismiss">Dismiss</button>
+            <button type="submit" class="primary">Confirm reminder</button>
+          </div>
+          <p id="reminder-status" class="status" role="status"></p>
+        </form>
+        <details>
+          <summary>Speech, privacy and Android</summary>
+          <p>This page sends a short clip to the Voicey server you opened. Vosk processes it in memory. Voicey keeps no audio or transcript history. Tone estimates are unavailable in this browser demo.</p>
+          <p>Use localhost or HTTPS with microphone permission. If microphone access is unavailable, choose a recording, type, or try the Android companion on a phone with an installed on-device speech model.</p>
+        </details>
+      </section>
+      <aside class="activity" aria-label="Demo activity">
+        <section class="panel">
+          <h2>Demo chat</h2>
+          <p id="chat-empty">Reviewed messages appear here. This is a local demo.</p>
+          <ol id="chat-log" aria-live="polite"></ol>
+        </section>
+        <section class="panel">
+          <h2>Reminders</h2>
+          <p id="reminder-empty">No confirmed reminders.</p>
+          <ol id="reminder-log" aria-live="polite"></ol>
+          <small>Browser alerts appear here while this page is open.</small>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

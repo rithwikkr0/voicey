@@ -1,0 +1,17 @@
+name: voicey
+description: An Android voice keyboard and companion app.
+publish_to: none
+version: 1.2.0+3
+environment:
+  sdk: ^3.11.5
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

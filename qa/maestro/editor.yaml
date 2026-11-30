@@ -1,0 +1,23 @@
+appId: com.voicey.voicey.test
+name: Native editor with the selected Voicey IME
+---
+# Open EditorProbeActivity with adb before this flow. The fixture has no launcher entry.
+- tapOn: "Voicey test editor"
+- extendedWaitUntil:
+    visible: 'Switch keyboard'
+    timeout: 30000
+- takeScreenshot: '06-editor-portrait'
+- setOrientation: LANDSCAPE_LEFT
+- tapOn: "Voicey test editor"
+- extendedWaitUntil:
+    visible: 'Switch keyboard'
+    timeout: 30000
+- takeScreenshot: '07-editor-landscape'
+- setOrientation: PORTRAIT
+- tapOn: 'Voicey test editor'
+- extendedWaitUntil:
+    visible: 'Switch keyboard'
+    timeout: 30000
+- hideKeyboard
+- assertNotVisible: 'Switch keyboard'
+- assertVisible: "Voicey test editor"

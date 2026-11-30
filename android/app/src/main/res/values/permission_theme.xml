@@ -1,0 +1,3 @@
+<resources>
+    <style name="VoiceyPermission" parent="android:style/Theme.Material.Light.Dialog.NoActionBar" />
+</resources>

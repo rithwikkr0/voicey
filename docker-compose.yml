@@ -1,0 +1,11 @@
+services:
+  voicey:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:3000/api/health', timeout=2))['ready']"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

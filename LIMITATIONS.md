@@ -1,0 +1,11 @@
+# Limitations
+
+- The IME offers English QWERTY and a direct Hindi Devanagari layout. Hindi supports independent vowels, vowel signs, nukta and virama. Transliteration, gesture typing, spellchecking in Hindi, and Kannada, Telugu, or Tamil layouts are unavailable.
+- English suggestions use a small built-in vocabulary. Autocorrect is opt-in and covers explicit typo pairs previewed in the keyboard toolbar. The keyboard uses Android 12+ editor APIs to verify replacements and falls back to direct typing when an editor provides insufficient context. Some apps ignore cursor events or reject rich content.
+- Voicey requests `en-IN`, `hi-IN`, `kn-IN`, `te-IN`, or `ta-IN` from Android’s on-device speech service. The service determines model availability, scripts and accuracy. A single chosen locale applies to each recording. Hinglish has no dedicated model. Automatic language switching and translation are unavailable.
+- Voicey can mark a low-confidence or partial transcript as a whole. Recognizers sometimes supply no confidence, and the current UI has no per-word confidence display. The local Tidy action normalizes whitespace and punctuation and applies a small set of English capitalization and agreement rules. There is no cloud grammar provider in this build.
+- Experimental tone suggestions use changes in recognizer energy, quiet periods, approximate speech rate, and recognition confidence. Pitch, voice quality, and a validated emotion model are unavailable. User-labelled calibration samples are local summaries for review.
+- Android input flags identify restricted fields. Apps are responsible for marking sensitive editors. The IME disables predictions, correction, voice, and drafts when an editor signals a restricted input type or opts out of personalized learning or suggestions.
+- Reminder extraction covers common English first-person commitments. It understands today, tomorrow, ISO dates, and common times. Ambiguous or missing details require confirmation. Notifications use inexact alarms and can arrive after the selected time. Force-stopping the app can suppress delivery until Voicey opens again.
+- See the [test report](TEST_REPORT.md) for the tested device, model availability and remaining verification gaps.
+

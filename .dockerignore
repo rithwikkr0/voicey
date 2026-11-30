@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!web/
+!web/**
+!licenses/
+!licenses/Apache-2.0.txt
+web/**/__pycache__/
+web/tests/
